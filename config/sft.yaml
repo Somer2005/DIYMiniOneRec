@@ -1,0 +1,18 @@
+# configs/sft.yaml (请直接复制覆盖)
+
+# 1. 模型选择 (根据你的显存选)
+model_name_or_path: "Qwen/Qwen2.5-0.5B-Instruct"  # 如果是3090/4090，可以改 7B
+
+# 2. 数据路径 (⚠️这是重点！根据你的 ls 结果，文件在这里)
+data_path: "./ml-100k/data/processed/ml100k/train_sft.csv" 
+
+# 3. 输出路径
+output_dir: "./output/ml100k_sft"
+
+# 4. 训练参数 (ML-100K 数据少，参数稍微激进点)
+num_train_epochs: 10
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-4
+logging_steps: 10
+save_strategy: "epoch"
